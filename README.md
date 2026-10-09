@@ -119,8 +119,8 @@ The same by hand: `CROSS_COMPILE=<xPack>/bin/riscv-none-elf- tools/build-core` t
 
 ```
 SPI NOR   0x000000  loader (SyterKit, 3 copies at 64 KiB intervals): brings up the PSRAM
-          0x030000  core header page + core image (Zephyr, drivers, libraries; linked at 0x40000000)
-          0x500000  sketch image (linked for the window at 0x40e00000)
+          0x200000  core header page + core image (Zephyr, drivers, libraries; linked at 0x40000000)
+          0x400000  sketch image (linked for the window at 0x40e00000)
 ```
 
 At power up the BROM starts the loader, which copies the core and the sketch into PSRAM and starts
@@ -130,7 +130,7 @@ plain gcc against `prebuilt/core/core.elf` (`platform.txt`); the headers it need
 **Upload** (IDE: "Upload Using Programmer" with `xfel`, which needs no serial port): hold the FEL key,
 power the board, upload. `xfel` writes loader, core and sketch to the flash and starts the loader. A board
 that runs from flash does not enter FEL without the key. The loader is an application of SyterKit
-(`boards/yuzukineko/app_sram/arduino-boot`, GPL-2.0).
+(`boards/yuzukineko/app_sram/flash-boot`, GPL-2.0).
 
 **Rebuild the core** (maintainers, needs the west workspace this directory lives in): `tools/build-core`.
 

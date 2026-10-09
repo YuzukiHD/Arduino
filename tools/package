@@ -178,7 +178,7 @@ def stage_platform(dst):
     shutil.copytree(pre / "include", dst / "prebuilt/include")
     shutil.copyfile(pre / "sketch.ld", dst / "prebuilt/sketch.ld")
     (dst / "prebuilt/loader").mkdir()
-    for f in ("boot.img", "arduino_boot_fel.bin"):
+    for f in ("boot.img", "flash_boot_fel.bin"):
         shutil.copyfile(ROOT / "loader" / f, dst / "prebuilt/loader" / f)
     shutil.copytree(ROOT / "examples", dst / "examples")
     shutil.copyfile(ROOT / "README.md", dst / "README.md")
